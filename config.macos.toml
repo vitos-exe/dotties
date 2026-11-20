@@ -17,6 +17,7 @@
 "brew:eza" = "latest"
 "brew:ffmpeg" = "latest"
 "brew:fzf" = "latest"
+"brew:fd" = "latest"
 "brew:gh" = "latest"
 "brew:glow" = "latest"
 "brew:lazygit" = "latest"
