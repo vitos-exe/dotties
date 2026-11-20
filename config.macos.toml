@@ -7,6 +7,7 @@
 "~/Library/Application Support/lazygit" = {}
 
 [bootstrap.packages]
+"brew:bash" = "latest"
 "brew:bat" = "latest"
 "brew:chafa" = "latest"
 "brew:colima" = "latest"
@@ -15,9 +16,9 @@
 "brew:docker-buildx" = "latest"
 "brew:docker-compose" = "latest"
 "brew:eza" = "latest"
+"brew:fd" = "latest"
 "brew:ffmpeg" = "latest"
 "brew:fzf" = "latest"
-"brew:fd" = "latest"
 "brew:gh" = "latest"
 "brew:glow" = "latest"
 "brew:lazygit" = "latest"
@@ -32,9 +33,11 @@
 "brew-cask:ghostty@tip" = "latest"
 "brew-cask:spotify" = "latest"
 "brew-cask:ungoogled-chromium" = "latest"
+# Casks from third-party taps: mise needs Ruby 3+ installed by mise itself
+# to read them.
+"brew-cask:driceroland/tap/search" = "latest"
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
 
-# AeroSpace is disabled: mise needs Ruby 3+ installed by mise itself to read
-# casks from third-party taps. Uncomment the lines below to bring it back.
-# "brew-cask:nikitabobko/tap/aerospace" = "latest"
-# [bootstrap.brew.taps]
-# "nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
+[bootstrap.brew.taps]
+"driceroland/tap" = "https://github.com/driceroland/homebrew-tap.git"
+"nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
