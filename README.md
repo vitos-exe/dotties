@@ -9,17 +9,18 @@ Managed with [mise](https://mise.jdx.dev/). This repo is the mise config directo
 - `[dotfiles]` also holds line edits (`~/.zprofile/homebrew-path`, `~/.zshenv/local-bin`) that put `/opt/homebrew/bin` and `~/.local/bin` on PATH. They target `~/.zprofile` and `~/.zshenv` because edits can't be applied to a symlink such as `~/.zshrc`. `[bootstrap.mise_shell_activate]` adds the mise shims to `~/.zprofile`.
 - `~/.docker/config.json` is a dotfile (it registers the brew `docker compose` and `buildx` plugins). Docker also writes `auths`/`credsStore` into it, so check `git diff` before committing.
 - The dotfiles sit in `dotfiles/`, which mirrors `$HOME`: each file keeps its real name and path (`dotfiles/.zshrc`, `dotfiles/.config/nvim`, `dotfiles/Library/Application Support/...`), because `settings.dotfiles.root` points to `~/.config/mise/dotfiles`.
+- mise installs the formulae and casks in `config.macos.toml` itself, next to the real Homebrew. `brew` sees the formulae, but not the casks as upgradable (`brew doctor` warns about their metadata), and mise skips a few formula post-install steps (the warnings suggest `brew postinstall <formula>`, which I have not tried).
 - To pick up newly installed Homebrew formulae, run `mise bootstrap packages import --path config.macos.toml`. Casks have to be added by hand.
 
 ## Applying on a new machine
 
-First install the Xcode Command Line Tools and wait for the installer to finish. mise runs `/usr/bin/git` when it checks the repo, and that is only a stub until the tools are there. This can't be a bootstrap hook, because the hooks live in this repo, which isn't cloned yet.
+First install [Homebrew](https://brew.sh). Its installer also installs the Xcode Command Line Tools, which mise needs: it runs `/usr/bin/git` when it checks the repo, and that is only a stub until the tools are there. This can't be a bootstrap hook, because the hooks live in this repo, which isn't cloned yet.
 
 ```
-xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-Then:
+Then install mise (`curl https://mise.run | sh`) and run:
 
 ```
 MISE_AUTO_ENV=true mise bootstrap --adopt vitos-exe/dotties
