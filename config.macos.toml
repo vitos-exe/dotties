@@ -5,6 +5,11 @@
 "~/.aerospace.toml" = {}
 "~/Library/Application Support/com.mitchellh.ghostty" = {}
 "~/Library/Application Support/lazygit" = {}
+"~/.docker/config.json" = {}
+# Homebrew's bin dir first on PATH. Goes in ~/.zprofile, not ~/.zshrc: line edits
+# can't target a symlink, and ~/.zprofile runs after macOS path_helper, so brew
+# beats /usr/bin (system ruby 2.6, etc).
+"~/.zprofile/homebrew-path" = { line = 'export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:$PATH', position = "prepend" }
 
 [bootstrap.packages]
 "brew:bash" = "latest"

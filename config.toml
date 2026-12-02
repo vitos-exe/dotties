@@ -10,10 +10,15 @@ dotfiles.root = "~/.config/mise/dotfiles"
 "~/.gitconfig" = {}
 "~/.tmux.conf" = {}
 "~/.zshrc" = {}
+# mise itself lives in ~/.local/bin; ~/.zprofile (shims) runs before ~/.zshrc.
+"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 
 [bootstrap.packages]
 "apt:zsh" = "latest"
 "apk:zsh" = "latest"
+
+[bootstrap.mise_shell_activate]
+zsh = true
 
 [bootstrap.user]
 login_shell = "zsh"

@@ -6,10 +6,20 @@ Managed with [mise](https://mise.jdx.dev/). This repo is the mise config directo
 - `config.toml` holds what every machine shares: dotfiles, zsh, the login shell, and the oh-my-zsh and pure repos.
 - `config.macos.toml` adds the Mac-only parts: Homebrew formulae (including the CLI tools) and casks, and the AeroSpace, Ghostty and lazygit dotfiles. The AeroSpace and Search casks come from third-party taps, which mise can only read with a Ruby 3+ that it installed itself, so they may fail to install until that Ruby is in place.
 - `miserc.toml` sets `auto_env = true`, which makes mise load `config.macos.toml` automatically on a Mac (and `config.linux.toml` on Linux, if one is ever added).
+- `[dotfiles]` also holds line edits (`~/.zprofile/homebrew-path`, `~/.zshenv/local-bin`) that put `/opt/homebrew/bin` and `~/.local/bin` on PATH. They target `~/.zprofile` and `~/.zshenv` because edits can't be applied to a symlink such as `~/.zshrc`. `[bootstrap.mise_shell_activate]` adds the mise shims to `~/.zprofile`.
+- `~/.docker/config.json` is a dotfile (it registers the brew `docker compose` and `buildx` plugins). Docker also writes `auths`/`credsStore` into it, so check `git diff` before committing.
 - The dotfiles sit in `dotfiles/`, which mirrors `$HOME`: each file keeps its real name and path (`dotfiles/.zshrc`, `dotfiles/.config/nvim`, `dotfiles/Library/Application Support/...`), because `settings.dotfiles.root` points to `~/.config/mise/dotfiles`.
 - To pick up newly installed Homebrew formulae, run `mise bootstrap packages import --path config.macos.toml`. Casks have to be added by hand.
 
 ## Applying on a new machine
+
+First install the Xcode Command Line Tools and wait for the installer to finish. mise runs `/usr/bin/git` when it checks the repo, and that is only a stub until the tools are there. This can't be a bootstrap hook, because the hooks live in this repo, which isn't cloned yet.
+
+```
+xcode-select --install
+```
+
+Then:
 
 ```
 MISE_AUTO_ENV=true mise bootstrap --adopt vitos-exe/dotties
