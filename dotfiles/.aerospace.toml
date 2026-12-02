@@ -50,9 +50,10 @@ automatically-unhide-macos-hidden-apps = false
 # even when they are invisible.
 # This config option is only available since 'config-version = 2'
 # Fallback value (if you omit the key): persistent-workspaces = []
-persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "A", "B",
-                         "D", "E", "F", "G", "I", "M", "N", "O", "P", "Q",
-                         "R", "U", "V", "W", "X", "Y", "Z"]
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "A",
+                         "B", "C", "D", "E", "F", "G", "I", "M", "N", "O",
+                         "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y",
+                         "Z"]
 
 # A callback that runs every time binding mode changes
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -108,17 +109,55 @@ gaps.outer.right =      0
     # (like in i3)
     # alt-enter = '''exec-and-forget osascript -e \
     # 'tell application "Terminal" to tell (do script) to activate' '''
-    alt-t = '''exec-and-forget osascript -e '
+    # App launchers use alt-<first letter of app>. The workspaces with the same
+    # letters (C, G, S) are switched to with alt-ctrl-<letter> instead.
+    alt-g = '''exec-and-forget osascript -e '
     tell application "Ghostty"
 	new window
     end tell'
     '''
 
-    alt-s = '''exec-and-forget osascript -e '
-	tell application "Safari"
-	    make new document at end of documents
-	    activate
-	end tell'
+    # Search has no scriptable "new window" command (its sdef is read-only),
+    # so send its Cmd-N shortcut. If it isn't running or has no windows,
+    # activating it already opens one. Activating Search makes AeroSpace jump
+    # to a workspace holding an existing Search window, so the new window is
+    # then moved back to the workspace alt-s was pressed on.
+    alt-s = '''exec-and-forget
+	ws=$(aerospace list-workspaces --focused)
+	ids() { aerospace list-windows --monitor all --app-bundle-id com.officecommun.search --format "%{window-id}"; }
+	before=$(ids)
+	osascript -e '
+	use framework "AppKit"
+	use scripting additions
+	if application "Search" is running then
+	    tell application "Search" to set windowCount to count windows
+	else
+	    set windowCount to 0
+	end if
+	tell application "Search" to activate
+	if windowCount > 0 then
+	    tell application "System Events"
+		repeat until frontmost of process "Search"
+		    delay 0.05
+		end repeat
+		-- keystroke adds physically held modifiers: wait for alt (from alt-s)
+		-- and ctrl to be released, or Search gets Cmd-Alt-N and opens a split.
+		repeat while ((modifierFlags() of NSEvent of current application) div 262144) mod 4 > 0
+		    delay 0.02
+		end repeat
+		keystroke "n" using command down
+	    end tell
+	end if'
+	for _ in $(seq 40); do
+	    new=$(ids | grep -vxF -e "$before" -e "" | head -n 1)
+	    [ -n "$new" ] && break
+	    sleep 0.05
+	done
+	if [ -n "$new" ]; then
+	    aerospace move-node-to-workspace --window-id "$new" "$ws"
+	    aerospace workspace "$ws"
+	    aerospace focus --window-id "$new"
+	fi
 	'''
 
     alt-c = '''exec-and-forget osascript -e '
@@ -155,6 +194,12 @@ gaps.outer.right =      0
 
     alt-f = 'fullscreen'
 
+    # Toggle focused window between floating and tiling.
+    # See: https://nikitabobko.github.io/AeroSpace/commands#layout
+    # NOTE: AeroSpace can't keep floating windows always on top yet:
+    # https://github.com/nikitabobko/AeroSpace/issues/4
+    alt-shift-f = 'layout floating tiling'
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-1 = 'workspace 1'
     alt-2 = 'workspace 2'
@@ -167,10 +212,11 @@ gaps.outer.right =      0
     alt-9 = 'workspace 9'
     alt-a = 'workspace A' # In your config, you can drop workspace bindings that you don't need
     alt-b = 'workspace B'
+    alt-ctrl-c = 'workspace C' # alt-c opens Chrome
     alt-d = 'workspace D'
     alt-e = 'workspace E'
     # alt-f = 'workspace F'
-    alt-g = 'workspace G'
+    alt-ctrl-g = 'workspace G' # alt-g opens Ghostty
     alt-i = 'workspace I'
     alt-m = 'workspace M'
     alt-n = 'workspace N'
@@ -178,6 +224,8 @@ gaps.outer.right =      0
     alt-p = 'workspace P'
     alt-q = 'workspace Q'
     alt-r = 'workspace R'
+    alt-ctrl-s = 'workspace S' # alt-s opens Search
+    alt-t = 'workspace T'
     alt-u = 'workspace U'
     alt-v = 'workspace V'
     alt-w = 'workspace W'
@@ -197,6 +245,7 @@ gaps.outer.right =      0
     alt-shift-9 = 'move-node-to-workspace 9'
     alt-shift-a = 'move-node-to-workspace A'
     alt-shift-b = 'move-node-to-workspace B'
+    alt-shift-c = 'move-node-to-workspace C'
     alt-shift-d = 'move-node-to-workspace D'
     alt-shift-e = 'move-node-to-workspace E'
     # alt-shift-f = 'move-node-to-workspace F'
@@ -208,6 +257,8 @@ gaps.outer.right =      0
     alt-shift-p = 'move-node-to-workspace P'
     alt-shift-q = 'move-node-to-workspace Q'
     alt-shift-r = 'move-node-to-workspace R'
+    alt-shift-s = 'move-node-to-workspace S'
+    alt-shift-t = 'move-node-to-workspace T'
     alt-shift-u = 'move-node-to-workspace U'
     alt-shift-v = 'move-node-to-workspace V'
     alt-shift-w = 'move-node-to-workspace W'
