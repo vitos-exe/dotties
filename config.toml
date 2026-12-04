@@ -60,3 +60,15 @@ login_shell = "zsh"
 "~/.oh-my-zsh/custom/plugins/forgit" = { url = "https://github.com/wfxr/forgit.git", depth = 1 }
 "~/.oh-my-zsh/custom/plugins/zsh-history-substring-search" = { url = "https://github.com/zsh-users/zsh-history-substring-search", depth = 1 }
 "~/.zsh/pure" = { url = "https://github.com/sindresorhus/pure.git", depth = 1 }
+
+[bootstrap.settings.macos.dock]
+autohide = true
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyleSwitchesAutomatically = true
+AppleLanguages = ["en-NL"]
+AppleLocale = "en_NL"
+AppleShowAllExtensions = true
+ApplePressAndHoldEnabled = "0"
+InitialKeyRepeat = 15.0
+KeyRepeat = 2.0
