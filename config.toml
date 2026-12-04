@@ -1,5 +1,3 @@
-# macOS config: dotfiles, Homebrew packages, zsh setup.
-
 [settings]
 dotfiles.root = "~/.config/mise/dotfiles"
 
@@ -13,12 +11,10 @@ dotfiles.root = "~/.config/mise/dotfiles"
 "~/.zshrc" = {}
 "~/Library/Application Support/com.mitchellh.ghostty" = {}
 "~/Library/Application Support/lazygit" = {}
-# Homebrew's bin dir first on PATH. Goes in ~/.zprofile, not ~/.zshrc: line edits
-# can't target a symlink, and ~/.zprofile runs after macOS path_helper, so brew
-# beats /usr/bin (system ruby 2.6, etc).
-"~/.zprofile/homebrew-path" = { line = 'export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:$PATH', position = "prepend" }
-# mise itself lives in ~/.local/bin; ~/.zprofile (shims) runs before ~/.zshrc.
-"~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
+
+# Needed by mise to read casks from third-party taps.
+[tools]
+ruby = "latest"
 
 [bootstrap.packages]
 "brew:bash" = "latest"
@@ -39,7 +35,6 @@ dotfiles.root = "~/.config/mise/dotfiles"
 "brew:neovim" = "latest"
 "brew:node" = "latest"
 "brew:ripgrep" = "latest"
-"brew:ruby" = "latest"
 "brew:tmux" = "latest"
 "brew:uv" = "latest"
 "brew:weave" = "latest"
@@ -47,8 +42,6 @@ dotfiles.root = "~/.config/mise/dotfiles"
 "brew-cask:ghostty@tip" = "latest"
 "brew-cask:spotify" = "latest"
 "brew-cask:ungoogled-chromium" = "latest"
-# Casks from third-party taps: mise needs Ruby 3+ installed by mise itself
-# to read them.
 "brew-cask:driceroland/tap/search" = "latest"
 "brew-cask:nikitabobko/tap/aerospace" = "latest"
 
