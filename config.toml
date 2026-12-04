@@ -1,21 +1,60 @@
-# Shared config for every machine. macOS-only parts live in config.macos.toml,
-# which mise loads automatically on a Mac because miserc.toml sets auto_env.
+# macOS config: dotfiles, Homebrew packages, zsh setup.
 
 [settings]
 dotfiles.root = "~/.config/mise/dotfiles"
 
 [dotfiles]
+"~/.aerospace.toml" = {}
 "~/.config/fish" = {}
 "~/.config/nvim" = {}
+"~/.docker/config.json" = {}
 "~/.gitconfig" = {}
 "~/.tmux.conf" = {}
 "~/.zshrc" = {}
+"~/Library/Application Support/com.mitchellh.ghostty" = {}
+"~/Library/Application Support/lazygit" = {}
+# Homebrew's bin dir first on PATH. Goes in ~/.zprofile, not ~/.zshrc: line edits
+# can't target a symlink, and ~/.zprofile runs after macOS path_helper, so brew
+# beats /usr/bin (system ruby 2.6, etc).
+"~/.zprofile/homebrew-path" = { line = 'export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:$PATH', position = "prepend" }
 # mise itself lives in ~/.local/bin; ~/.zprofile (shims) runs before ~/.zshrc.
 "~/.zshenv/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"' }
 
 [bootstrap.packages]
-"apt:zsh" = "latest"
-"apk:zsh" = "latest"
+"brew:bash" = "latest"
+"brew:bat" = "latest"
+"brew:chafa" = "latest"
+"brew:colima" = "latest"
+"brew:difftastic" = "latest"
+"brew:docker" = "latest"
+"brew:docker-buildx" = "latest"
+"brew:docker-compose" = "latest"
+"brew:eza" = "latest"
+"brew:fd" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:glow" = "latest"
+"brew:lazygit" = "latest"
+"brew:neovim" = "latest"
+"brew:node" = "latest"
+"brew:ripgrep" = "latest"
+"brew:ruby" = "latest"
+"brew:tmux" = "latest"
+"brew:uv" = "latest"
+"brew:weave" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:ghostty@tip" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:ungoogled-chromium" = "latest"
+# Casks from third-party taps: mise needs Ruby 3+ installed by mise itself
+# to read them.
+"brew-cask:driceroland/tap/search" = "latest"
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
+
+[bootstrap.brew.taps]
+"driceroland/tap" = "https://github.com/driceroland/homebrew-tap.git"
+"nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
 
 [bootstrap.mise_shell_activate]
 zsh = true
