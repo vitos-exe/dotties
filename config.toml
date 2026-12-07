@@ -1,56 +1,86 @@
 [settings]
 dotfiles.root = "~/.config/mise/dotfiles"
 
+# ── Dotfiles ─────────────────────────────────────────────────────────────────
+
 [dotfiles]
-"~/.aerospace.toml" = {}
 "~/.config/fish" = {}
 "~/.config/nvim" = {}
 "~/.docker/config.json" = {}
 "~/.gitconfig" = {}
 "~/.tmux.conf" = {}
+"~/.zprofile" = {}
 "~/.zshrc" = {}
+# macOS apps
+"~/.aerospace.toml" = {}
 "~/Library/Application Support/com.mitchellh.ghostty" = {}
 "~/Library/Application Support/lazygit" = {}
 
-# Needed by mise to read casks from third-party taps.
+# ── Tools (mise, all platforms) ──────────────────────────────────────────────
+
 [tools]
+bat = "latest"
+difftastic = "latest"
+eza = "latest"
+fd = "latest"
+fzf = "latest"
+gh = "latest"
+glow = "latest"
+lazygit = "latest"
+neovim = "latest"
+node = "latest"
+ripgrep = "latest"
+tmux = "latest"
+uv = "latest"
+# Needed by mise to read casks from third-party taps.
 ruby = "latest"
 
-[bootstrap.packages]
-"brew:bash" = "latest"
-"brew:bat" = "latest"
-"brew:chafa" = "latest"
-"brew:colima" = "latest"
-"brew:difftastic" = "latest"
-"brew:docker" = "latest"
-"brew:docker-buildx" = "latest"
-"brew:docker-compose" = "latest"
-"brew:eza" = "latest"
-"brew:fd" = "latest"
-"brew:ffmpeg" = "latest"
-"brew:fzf" = "latest"
-"brew:gh" = "latest"
-"brew:glow" = "latest"
-"brew:lazygit" = "latest"
-"brew:neovim" = "latest"
-"brew:node" = "latest"
-"brew:ripgrep" = "latest"
-"brew:tmux" = "latest"
-"brew:uv" = "latest"
-"brew:weave" = "latest"
-"brew-cask:font-hack-nerd-font" = "latest"
-"brew-cask:ghostty@tip" = "latest"
-"brew-cask:spotify" = "latest"
-"brew-cask:ungoogled-chromium" = "latest"
-"brew-cask:driceroland/tap/search" = "latest"
-"brew-cask:nikitabobko/tap/aerospace" = "latest"
+[tools."github:Ataraxy-Labs/weave"]
+version = "latest"
+matching = "weave-cli"
+additional_asset_patterns = ["weave-driver-{{ arch(arm64='aarch64', x64='x86_64') }}-{{ os(macos='apple-darwin', linux='unknown-linux-gnu') }}.tar.gz"]
 
+# ── System packages (what mise tools cannot provide) ─────────────────────────
+
+[bootstrap.packages]
+# All platforms (font casks also install on Linux)
+"brew-cask:font-hack-nerd-font" = "latest"
+
+# Linux (apt)
+"apt:zsh" = { os = "linux" }
+"apt:docker.io" = { os = "linux" }
+"apt:docker-compose" = { os = "linux" }
+"apt:docker-buildx" = { os = "linux" }
+"apt:tailscale" = { os = "linux" }
+
+# macOS formulae (brew)
+"brew:bash" = { os = "macos" }
+"brew:chafa" = { os = "macos" }
+"brew:colima" = { os = "macos" }
+"brew:docker" = { os = "macos" }
+"brew:docker-buildx" = { os = "macos" }
+"brew:docker-compose" = { os = "macos" }
+
+# macOS apps (brew casks)
+"brew-cask:ghostty@tip" = { os = "macos" }
+"brew-cask:spotify" = { os = "macos" }
+"brew-cask:tailscale-app" = { os = "macos" }
+"brew-cask:ungoogled-chromium" = { os = "macos" }
+"brew-cask:driceroland/tap/search" = { os = "macos" }
+"brew-cask:nikitabobko/tap/aerospace" = { os = "macos" }
+
+# Linux: Tailscale's apt repository (suite defaults to the release codename).
+[bootstrap.apt.sources.tailscale]
+uris = "https://pkgs.tailscale.com/stable/debian"
+key = "https://pkgs.tailscale.com/stable/debian/trixie.noarmor.gpg"
+fingerprint = "2596 A99E AAB3 3821 893C 0A79 458C A832 957F 5868"
+
+# macOS: third-party taps for the casks above.
 [bootstrap.brew.taps]
 "driceroland/tap" = "https://github.com/driceroland/homebrew-tap.git"
 "nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
 
-[bootstrap.mise_shell_activate]
-zsh = true
+# ── Shell ────────────────────────────────────────────────────────────────────
 
 [bootstrap.user]
 login_shell = "zsh"
@@ -60,6 +90,11 @@ login_shell = "zsh"
 "~/.oh-my-zsh/custom/plugins/forgit" = { url = "https://github.com/wfxr/forgit.git", depth = 1 }
 "~/.oh-my-zsh/custom/plugins/zsh-history-substring-search" = { url = "https://github.com/zsh-users/zsh-history-substring-search", depth = 1 }
 "~/.zsh/pure" = { url = "https://github.com/sindresorhus/pure.git", depth = 1 }
+
+# ── macOS ────────────────────────────────────────────────────────────────────
+
+[bootstrap.macos]
+command_line_tools = true
 
 [bootstrap.settings.macos.dock]
 autohide = true

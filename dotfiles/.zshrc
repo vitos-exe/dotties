@@ -1,5 +1,4 @@
-# If you come from bash you might have to change your $PATH.
-export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+# PATH is set in ~/.zprofile.
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -84,6 +83,7 @@ plugins=(
 	z
 	forgit
 	zsh-history-substring-search
+	mise
 )
 
 source $ZSH/oh-my-zsh.sh
