@@ -43,9 +43,6 @@ additional_asset_patterns = ["weave-driver-{{ arch(arm64='aarch64', x64='x86_64'
 # ── System packages (what mise tools cannot provide) ─────────────────────────
 
 [bootstrap.packages]
-# All platforms (font casks also install on Linux)
-"brew-cask:font-hack-nerd-font" = "latest"
-
 # Linux (apt)
 "apt:zsh" = { os = "linux" }
 "apt:docker.io" = { os = "linux" }
@@ -62,6 +59,7 @@ additional_asset_patterns = ["weave-driver-{{ arch(arm64='aarch64', x64='x86_64'
 "brew:docker-compose" = { os = "macos" }
 
 # macOS apps (brew casks)
+"brew-cask:font-hack-nerd-font" = { os = "macos" }
 "brew-cask:ghostty@tip" = { os = "macos" }
 "brew-cask:spotify" = { os = "macos" }
 "brew-cask:tailscale-app" = { os = "macos" }
