@@ -91,9 +91,6 @@ login_shell = "zsh"
 
 # ── macOS ────────────────────────────────────────────────────────────────────
 
-[bootstrap.macos]
-command_line_tools = true
-
 [bootstrap.settings.macos.dock]
 autohide = true
 
