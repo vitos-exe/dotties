@@ -63,7 +63,6 @@ additional_asset_patterns = ["weave-driver-{{ arch(arm64='aarch64', x64='x86_64'
 "brew-cask:ghostty@tip" = { os = "macos" }
 "brew-cask:spotify" = { os = "macos" }
 "brew-cask:tailscale-app" = { os = "macos" }
-"brew-cask:ungoogled-chromium" = { os = "macos" }
 "brew-cask:driceroland/tap/search" = { os = "macos" }
 "brew-cask:nikitabobko/tap/aerospace" = { os = "macos" }
 
