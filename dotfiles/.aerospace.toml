@@ -74,12 +74,12 @@ key-mapping.preset = 'qwerty'
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See:
 #                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
-gaps.inner.horizontal = 0
-gaps.inner.vertical =   0
-gaps.outer.left =       0
-gaps.outer.bottom =     0
-gaps.outer.top =        0
-gaps.outer.right =      0
+gaps.inner.horizontal = 8
+gaps.inner.vertical =   8
+gaps.outer.left =       8
+gaps.outer.bottom =     8
+gaps.outer.top =        8
+gaps.outer.right =      8
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -117,47 +117,11 @@ gaps.outer.right =      0
     end tell'
     '''
 
-    # Search has no scriptable "new window" command (its sdef is read-only),
-    # so send its Cmd-N shortcut. If it isn't running or has no windows,
-    # activating it already opens one. Activating Search makes AeroSpace jump
-    # to a workspace holding an existing Search window, so the new window is
-    # then moved back to the workspace alt-s was pressed on.
-    alt-s = '''exec-and-forget
-	ws=$(aerospace list-workspaces --focused)
-	ids() { aerospace list-windows --monitor all --app-bundle-id com.officecommun.search --format "%{window-id}"; }
-	before=$(ids)
-	osascript -e '
-	use framework "AppKit"
-	use scripting additions
-	if application "Search" is running then
-	    tell application "Search" to set windowCount to count windows
-	else
-	    set windowCount to 0
-	end if
-	tell application "Search" to activate
-	if windowCount > 0 then
-	    tell application "System Events"
-		repeat until frontmost of process "Search"
-		    delay 0.05
-		end repeat
-		-- keystroke adds physically held modifiers: wait for alt (from alt-s)
-		-- and ctrl to be released, or Search gets Cmd-Alt-N and opens a split.
-		repeat while ((modifierFlags() of NSEvent of current application) div 262144) mod 4 > 0
-		    delay 0.02
-		end repeat
-		keystroke "n" using command down
-	    end tell
-	end if'
-	for _ in $(seq 40); do
-	    new=$(ids | grep -vxF -e "$before" -e "" | head -n 1)
-	    [ -n "$new" ] && break
-	    sleep 0.05
-	done
-	if [ -n "$new" ]; then
-	    aerospace move-node-to-workspace --window-id "$new" "$ws"
-	    aerospace workspace "$ws"
-	    aerospace focus --window-id "$new"
-	fi
+    alt-s = '''exec-and-forget osascript -e '
+	tell application "Safari"
+	    make new document
+	    activate
+	end tell'
 	'''
 
     alt-c = '''exec-and-forget osascript -e '
@@ -224,7 +188,7 @@ gaps.outer.right =      0
     alt-p = 'workspace P'
     alt-q = 'workspace Q'
     alt-r = 'workspace R'
-    alt-ctrl-s = 'workspace S' # alt-s opens Search
+    alt-ctrl-s = 'workspace S' # alt-s opens Safari
     alt-t = 'workspace T'
     alt-u = 'workspace U'
     alt-v = 'workspace V'

@@ -7,3 +7,6 @@
 [merge "weave"]
 	name = Entity-level semantic merge
 	driver = weave-driver %O %A %B %L %P
+[user]
+	name = Vitalii Chernysh
+	email = vivich4omega@gmail.com

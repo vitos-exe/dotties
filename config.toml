@@ -63,7 +63,6 @@ additional_asset_patterns = ["weave-driver-{{ arch(arm64='aarch64', x64='x86_64'
 "brew-cask:ghostty@tip" = { os = "macos" }
 "brew-cask:spotify" = { os = "macos" }
 "brew-cask:tailscale-app" = { os = "macos" }
-"brew-cask:driceroland/tap/search" = { os = "macos" }
 "brew-cask:nikitabobko/tap/aerospace" = { os = "macos" }
 
 # Linux: Tailscale's apt repository (suite defaults to the release codename).
@@ -74,7 +73,6 @@ fingerprint = "2596 A99E AAB3 3821 893C 0A79 458C A832 957F 5868"
 
 # macOS: third-party taps for the casks above.
 [bootstrap.brew.taps]
-"driceroland/tap" = "https://github.com/driceroland/homebrew-tap.git"
 "nikitabobko/tap" = "https://github.com/nikitabobko/homebrew-tap.git"
 
 # ── Shell ────────────────────────────────────────────────────────────────────
